@@ -31,6 +31,9 @@ agent-commons/
 Use the `create-common-skill` skill when you want an agent to author or
 update a reusable shared skill.
 
+The shared authoring rubric and standard `SKILL.md` shape live in
+`shared/skills/create-common-skill/references/skill-authoring-guide.md`.
+
 ## Updating Shared Instructions
 
 Edit `shared/AGENTS.md`. Changes are reflected immediately for symlinked agents

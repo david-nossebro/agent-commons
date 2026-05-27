@@ -49,6 +49,14 @@ Use this skill when the user wants to:
 Do not use this skill when the task is only high-level brainstorming, only code
 review, or only writing tests without debugging a real issue.
 
+## Companion skills and boundaries
+
+- Use `playwright-cli` as the browser-control layer inside this workflow.
+- Use `tdd` as the general discipline for code changes, but keep this skill in
+  charge when the task starts with a real browser bug.
+- Use `web-qa-expert` instead when the task is findings-only QA with no fix work.
+- Do not stop at reproduction and inspection; this skill owns the fix path too.
+
 ## Non-negotiable principles
 
 Apply these principles throughout the task:
@@ -129,7 +137,7 @@ Before touching code, summarize the reproduction in concrete terms:
 - exact steps
 - expected result
 - actual result
-- evidence from DevTools MCP
+- evidence from Playwright CLI
 - likely boundary where the failure occurs
 
 This summary should be tight enough to guide a test.

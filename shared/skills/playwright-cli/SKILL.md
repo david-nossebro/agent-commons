@@ -1,12 +1,10 @@
 ---
 name: playwright-cli
 description: >
-  Automate browsers, debug web apps, and run web QA using the Playwright CLI.
-  Use when you need to open a browser, navigate pages, interact with UI elements,
-  capture screenshots, inspect console/network, mock requests, manage sessions,
-  or verify behavior in a real browser. Preferred over MCP when you want
-  token-efficient, command-driven browser control without loading large
-  accessibility trees into context.
+  Automate browsers and inspect web apps with the Playwright CLI. Use when you
+  need direct browser control, screenshots, console or network evidence, or
+  lightweight flow validation in a real browser. Do not use it for a full bugfix
+  workflow or findings-only QA when a more specific skill fits.
 ---
 
 # Playwright CLI
@@ -14,6 +12,24 @@ description: >
 Use this skill when the task requires a real browser: debugging a web app,
 verifying UI behavior, automating interactions, capturing visual evidence,
 or testing flows end-to-end.
+
+## Use this / do not use this
+
+Use this skill when the job is browser control itself:
+
+- open pages and interact with them
+- inspect console, network, DOM, storage, or screenshots
+- capture evidence from a real browser
+- run a focused user flow without turning it into a full QA pass
+
+Do not use this skill when the task is really:
+
+- `debug-and-fix` - reproduce, test, fix, and verify a real bug
+- `web-qa-expert` - run a black-box QA pass and return findings only
+- pure API testing without a browser
+
+Treat this skill as the tool layer. It powers neighboring skills, but it does
+not replace their broader workflows.
 
 ## Goal
 
@@ -215,7 +231,7 @@ Use `--raw` when piping to other tools or parsing programmatically.
 
 ## Practical patterns
 
-### Debug a reported UI bug
+### Inspect a reported UI bug
 
 ```bash
 playwright-cli open https://app.example.com
@@ -289,10 +305,10 @@ playwright-cli show --annotate            # user draws and comments; you get ann
 
 ## When NOT to use this skill
 
-- **Pure API testing** without a browser → use `curl`, `fetch`, or API test tools
-- **Heavy exploratory automation** requiring persistent state and rich page
-  introspection → consider Playwright MCP instead
-- **Static analysis or code review** → no browser needed
+- **Pure API testing** without a browser -> use `curl`, `fetch`, or API test tools
+- **Full bugfix workflow** -> use `debug-and-fix`
+- **Findings-only exploratory QA** -> use `web-qa-expert`
+- **Static analysis or code review** -> no browser needed
 
 ## Example trigger phrases
 

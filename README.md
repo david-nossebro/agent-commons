@@ -53,6 +53,10 @@ reusable shared skills for this repo. It always targets this checkout's
 `shared/skills/` directory, even when the skill is invoked from another working
 directory on the same machine.
 
+The authoring rubric, split-vs-merge rules, and standard `SKILL.md` template
+live in
+`shared/skills/create-common-skill/references/skill-authoring-guide.md`.
+
 If Claude Code, Kimi Code, or GitHub Copilot CLI is already configured, the new
 skill appears automatically because their `skills` directories point at
 `shared/skills/`. Re-run `./setup.sh` only if you need to repair or recreate

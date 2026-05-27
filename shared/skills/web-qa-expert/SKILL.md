@@ -4,7 +4,7 @@ description: >
   Manually test a web application as a black-box QA specialist using Playwright
   CLI. Use when you need the agent to start the app if needed, run a
   browser-based QA pass across real user flows, and return a findings-only
-  report with reproduction steps, evidence, coverage, and open risks without
+  report with reproduction steps, evidence, coverage, and open risks, without
   code analysis or fix proposals.
 ---
 
@@ -35,6 +35,7 @@ If the task shifts into fixing or code-level investigation, hand off instead of
 drifting scope:
 
 - `debug-and-fix` for reproduction plus implementation work
+- `playwright-cli` for direct browser control without the full QA workflow
 - `a11y-expert` for deep accessibility remediation
 - `ui-and-ux-expert` for redesign or UX improvement work
 

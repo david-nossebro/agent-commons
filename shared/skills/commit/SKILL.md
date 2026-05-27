@@ -3,10 +3,21 @@ name: commit
 description: >
   Analyze current session context and changed files, stage all changes, and
   create a git commit with a best-practice message. Use when the user wants to
-  commit the current work.
+  commit the current work. This skill is intentionally narrow and should trigger
+  only for explicit commit requests.
 ---
 
 # Commit Current Work
+
+Use this skill only when the user explicitly wants the current work committed.
+It is a utility skill, not a general git workflow skill.
+
+## Boundaries
+
+- Use this skill for staging and creating one commit.
+- Do not use it for branching, rebasing, merge resolution, or release workflows.
+- If the work clearly contains unrelated changes, stop and ask whether to split
+  the commit instead of forcing a misleading combined message.
 
 ## Goal
 

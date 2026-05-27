@@ -1,11 +1,10 @@
 ---
 name: tdd
 description: |
-  Enforce and guide a strict Test-Driven Development (Red → Green → Refactor)
-  workflow. Use this skill whenever implementing new functionality, fixing bugs,
-  refactoring, or reviewing code. It provides the canonical TDD cycle,
-  decision-making heuristics, test-smell warnings, and language-agnostic
-  best practices. Apply before writing or editing production code.
+  Enforce and guide a strict Test-Driven Development (Red -> Green -> Refactor)
+  workflow. Use this skill as a methodology overlay when implementing new
+  functionality, fixing bugs, or refactoring code before editing production
+  code.
 ---
 
 # Skill: Test-Driven Development (TDD)
@@ -16,15 +15,23 @@ Ensure every line of production code is justified by a failing test, and that
 improvements are verified continuously. Prevent "test-after" shortcuts,
 untested edge cases, and refactoring without a safety net.
 
-## When to trigger
+## Use this / do not use this
 
 - Adding a new feature, component, function, or API endpoint.
 - Fixing a bug (write a regression test first).
 - Refactoring existing code.
-- Reviewing a pull request or diff.
 - Any prompt that includes "implement", "fix", "add", "refactor", or "change".
 
-## The TDD Cycle (Red → Green → Refactor)
+Do not use this skill as the main workflow for:
+
+- findings-only QA
+- browser investigation without code changes
+- git-only tasks such as staging or committing
+
+Use `debug-and-fix` when a web bug must be reproduced in a real browser before
+the test and fix work begin.
+
+## The TDD cycle (Red -> Green -> Refactor)
 
 Follow these three steps for every micro-increment of behavior.
 Never skip a step. Never write production code in the Red phase.

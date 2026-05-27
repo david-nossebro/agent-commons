@@ -1,23 +1,21 @@
 ---
 name: image-curator-nature
 description: >
-  Generate brand-aware, placement-aware images for web applications, with extra
-  strength in realistic outdoor imagery and Sweden-specific nature direction.
-  Use when an agent needs to create or refine images and should inspect /Brand
-  and /Design to understand the desired look, feel, and usage context.
+  Create brand-aware, placement-aware image direction and prompts for web
+  applications, with extra strength in realistic outdoor imagery and
+  Sweden-specific nature direction. Use when an agent needs to brief, prompt, or
+  optionally generate imagery after inspecting /Brand and /Design.
 ---
 
 # Image Curator Nature
 
-Use this skill when the task is to generate, refine, or direct imagery for a
-specific place in the product.
+Use this skill when the task is to direct, prompt, or optionally generate
+imagery for a specific place in the product.
 
-This skill is not only about making images beautiful. It is about making them
-fit the brand, fit the UI placement, feel geographically believable, and remain
-usable inside a real webpage.
-
-It should be especially strong for outdoor products, editorial nature imagery,
-and Sweden-aware location realism.
+This skill should make images fit the brand, fit the UI placement, feel
+geographically believable, and remain usable inside a real webpage. It is
+especially strong for outdoor products, editorial nature imagery, and
+Sweden-aware location realism.
 
 ## Workspace rules
 
@@ -29,6 +27,22 @@ and Sweden-aware location realism.
 - Do not generate first and reason later. Build the image direction from the
   product context before writing prompts.
 
+## Use this / do not use this
+
+Use this skill when the job is to:
+
+- define image direction for a real UI placement
+- write or refine production-ready image prompts
+- ground outdoor imagery in believable geography
+- review generated images against the brand and placement
+- optionally run the local helper after the brief and prompt are ready
+
+Do not use this skill when the task is mainly:
+
+- brand-system strategy without image execution -> use `brand-design`
+- broader UI or layout design without image prompting -> use `ui-and-ux-expert`
+- generic image-tool setup unrelated to this repo's workflow
+
 ## Goal
 
 Deliver image direction that is:
@@ -36,14 +50,13 @@ Deliver image direction that is:
 - visually aligned with the project's brand
 - shaped for the exact webpage placement
 - realistic for the intended outdoor location
-- strong enough to drive the right Gemini image model toward believable,
-  useful results
-- practical to iterate through a simple helper script while the agent owns the
-  review and refinement loop
+- strong enough to drive the right model toward believable, useful results
+- practical to iterate while the agent owns the review and refinement loop
 
-## Read the bundled references first
+## References
 
-Before finalizing prompts or generation instructions, read:
+Read the bundled references that match the task before finalizing prompts or run
+instructions:
 
 - `references/imagen-prompting.md`
 - `references/nano-banana-prompting.md` when using Nano Banana Pro or Nano
@@ -71,7 +84,7 @@ Apply these principles throughout the workflow:
 4. **Photographic realism needs constraints.** Time of day, lens feel, focal
    point, atmosphere, and exclusions matter.
 5. **Whitespace is intentional.** If the UI needs room for text or overlays,
-    request negative space on purpose.
+   request negative space on purpose.
 6. **Choose the model on purpose.** The best prompt still needs the right model
    family for the job.
 7. **Iterate with deltas.** After the first image, refine with small, specific
@@ -103,58 +116,15 @@ If the product already uses images, compare them and identify:
 - what feels weak or generic
 - what should be preserved in the new image direction
 
-## Turn webpage placement into prompt constraints
+## Workflow
 
-Do not stop at "this is for a hero" or "this is for a card." Convert the
-placement into explicit prompt instructions.
+### 1. Build a compact image brief
 
-First decide what the image needs to **communicate** in that placement.
+Before writing the final prompt, build a brief in this shape:
 
-Examples:
-
-- **Hero banner:** communicate the page promise, emotional tone, and the kind of
-  world the product belongs to
-- **Card image:** communicate one clear topic, feature, destination, or content
-  category
-- **Thumbnail:** communicate instant recognition and click relevance
-- **Background image:** communicate atmosphere without competing with the
-  foreground content
-- **Section divider:** communicate transition, pacing, or a supporting mood
-
-Then convert that communication goal into visual decisions.
-
-Examples:
-
-- **Hero banner:** request broad composition, strong focal point, stable
-  text-safe negative space, and crop resilience across wide and narrow screens
-- **Card image:** request one clear subject that remains legible at small size
-- **Thumbnail:** request a center-weighted subject with immediate recognizability
-- **Background image:** request low-salience texture, gentle contrast, and no
-  attention-stealing focal point
-- **Section divider:** request a cinematic strip with a clean overlay zone and
-  no awkward crop boundaries
-
-Use `references/webpage-image-direction.md` to turn layout needs into concrete
-prompt language.
-
-## Build a project image brief
-
-Before writing the final prompt, create a brief in this shape:
-
-```text
-Placement:
-Primary purpose:
-What the image should communicate:
-Brand tone:
-Palette direction:
-Required subject:
-Location:
-Season and weather:
-Composition constraints:
-Text-overlay constraints:
-Crop constraints:
-Exclusions:
-```
+`placement`, `purpose`, `message`, `brand tone`, `palette direction`,
+`subject`, `location`, `season or weather`, `composition constraints`,
+`text-overlay constraints`, `crop constraints`, and `exclusions`
 
 If the user has not provided enough information, ask only for the missing
 high-impact details.
@@ -169,7 +139,19 @@ Prioritize:
 6. whether text overlays the image
 7. whether the image must feel like Sweden or another specific place
 
-## Research the location before prompting
+### 2. Turn placement into prompt constraints
+
+Do not stop at "hero" or "card". Convert the placement into visual rules:
+
+- what the image must communicate
+- where the focal point should sit
+- where quiet negative space is needed
+- how aggressive the crop can be across breakpoints
+- how much salience the image should have behind UI
+
+Use `references/webpage-image-direction.md` for placement-specific guidance.
+
+### 3. Ground the location before prompting
 
 When realism matters, do a quick research pass before finalizing the prompt.
 
@@ -195,206 +177,33 @@ If the task names a location outside Sweden, follow the same method:
 When possible, inspect real photos of the same or similar location to guide the
 prompt toward believable landforms, vegetation, and atmosphere.
 
-## Prompt construction workflow
+### 4. Write the prompt in layers
 
 Build prompts in layers.
 
-### 1. Brand and placement block
+- start with brand and placement constraints
+- define the scene with subject, location, season, light, and atmosphere
+- translate palette guidance into photographic language, not raw token dumps
+- add composition, crop, overlay, and exclusion constraints
+- translate the final generation prompt to clear English
+- prefer one coherent prompt over bloated keyword stuffing
 
-Start with a short internal block that captures the product constraints.
+Use the model-specific references for detailed prompt patterns.
 
-Example:
+### 5. Generate only when the workflow and environment support it
 
-```text
-Brand direction: grounded, premium, calm, documentary-realistic.
-Placement: 16:9 homepage hero with headline and CTA over the upper-left third.
-Communication goal: make the page feel credible, aspirational, and rooted in
-real Swedish coastal nature rather than generic travel imagery.
-Palette direction: muted forest greens, birch whites, slate blues, restrained
-saturation, avoid bright tropical tones.
-Composition needs: keep the upper-left area quiet and text-safe, with the main
-subject weighted center-right so the layout remains readable on mobile crops.
-```
+When the user wants actual generation and the local helper flow is available:
 
-### 2. Scene block
+1. choose the model family intentionally
+2. choose the aspect ratio from the design context
+3. use `scripts/generate-image.py` when it fits the local setup
+4. add reference images only when the chosen workflow benefits from them
+5. keep critique and iteration in the agent, not in hidden provider state
 
-Define the scene precisely:
+Treat local scripts, models, and credentials as environment-specific execution
+details. Keep the image brief and prompt quality independent from them.
 
-- what the subject is
-- where it is
-- what season and time of day it is
-- what the weather and atmosphere are
-
-### 3. Palette block
-
-Translate the relevant color guidance from `/Brand` and `/Design` into natural
-image language.
-
-Define:
-
-- dominant hues
-- accent colors
-- saturation level
-- color temperature
-- what colors to avoid
-
-Do not dump tokens or hex codes straight into the prompt without interpretation.
-Turn them into photographic palette language.
-
-### 4. Photography block
-
-Define how it should feel photographically:
-
-- lens choice or focal length feel
-- camera angle
-- depth of field
-- light quality
-- realism level
-
-### 5. Constraint block
-
-Add clear guidance for:
-
-- negative space
-- crop resilience
-- overlay safety
-- subject prominence
-- exclusions such as no people, no signage, no cabins, no roads, or no
-  over-saturated colors
-
-### 6. Final model wording pass
-
-Before calling the helper script, make one final pass on the prompt:
-
-- make sure the opening sentence clearly locks the scene
-- make sure the communication goal is explicit
-- make sure palette direction is present when brand fit matters
-- remove redundant adjectives and repeated ideas
-- translate the final generation prompt to clean English
-- prefer a crisp, coherent prompt over a bloated one
-
-## Prompt template
-
-Use a structure like this and adapt it to the task:
-
-```text
-A realistic outdoor photo of [subject] in [specific location], during [season]
-at [time of day], with [weather / atmosphere]. The landscape should show
-[terrain, vegetation, water, place-specific details]. It should communicate
-[message or page purpose]. Brand direction: [tone, realism cues]. Palette
-direction: [dominant hues, accent colors, saturation, color temperature,
-avoid-list]. Composition: [placement-specific constraints, negative space, crop
-resilience, focal point position]. Photography: [lens, camera angle, depth of
-field, lighting]. Keep it believable, natural, and regionally correct. Avoid
-[exclusions].
-```
-
-For all supported Gemini image models, prefer precise, natural language over
-keyword stuffing.
-
-## Model selection guidance
-
-Choose the model before you finalize the run command.
-
-### Use Imagen 4 Ultra when
-
-- image quality matters most
-- the task is primarily one-shot text-to-image generation
-- you want strong photographic fidelity from a tightly written prompt
-- you do not need reference-image editing in the helper flow
-
-Default model:
-
-- `imagen-4.0-ultra-generate-001`
-
-### Use Nano Banana Pro when
-
-- the image is design-heavy, layout-sensitive, or text-rendering sensitive
-- the task may benefit from richer reasoning around a complex creative brief
-- you want to use reference images for editing or guided composition
-- you are making professional-grade mockups, graphic-style assets, or
-  higher-control marketing visuals
-
-Model code:
-
-- `gemini-3-pro-image-preview`
-
-### Use Nano Banana Flash when
-
-- faster iteration matters more than absolute best single-image quality
-- you want conversational image generation with lower latency
-- you want a lighter-weight path for exploration or higher-volume workflows
-- you may want reference-image-driven editing with a quicker model
-
-Model code:
-
-- `gemini-3.1-flash-image-preview`
-
-## Imagen guidance
-
-Follow `references/imagen-prompting.md`.
-
-Defaults:
-
-- begin with a strong opening sentence that locks the image
-- lead with photographic intent when you want realism
-- state what the image should communicate in the placement
-- use color and palette direction from `/Brand` and `/Design` when brand fit
-  matters
-- specify season, light, and atmosphere explicitly
-- use place-specific nouns instead of generic scenery language
-- request one dominant composition idea
-- bake exclusions into natural language
-- write the final generation prompt in English for Imagen
-- refine with small delta prompts after the first result, but let the agent own
-   that refinement between separate helper-script runs
-
-## Nano Banana guidance
-
-Follow `references/nano-banana-prompting.md`.
-
-Defaults:
-
-- keep the same placement -> communication goal -> palette -> scene workflow
-- use Nano Banana Pro when the asset needs stronger design reasoning or better
-  text rendering
-- use Nano Banana Flash when speed and iteration matter more
-- keep the first prompt concrete and layout-aware even when a conversational
-  refinement flow is possible
-- when using reference images, describe what should be preserved and what should
-  change
-- prefer small delta follow-ups instead of re-describing the entire brief every
-  turn
-- keep the agent in charge of critique and refinement even if the model supports
-  conversational image editing
-
-## Generation workflow
-
-When the user wants actual image generation and a Gemini API key is available:
-
-1. Build the prompt.
-2. Choose the model family that best fits the task.
-3. Choose the aspect ratio from the design context.
-4. Add palette direction from `/Brand` and `/Design` when it helps the image fit
-   the page.
-5. Translate the final generation prompt to English if the working notes are in
-   another language.
-6. Use the bundled helper script from `scripts/generate-image.py`.
-7. Add reference images when the chosen Nano Banana workflow needs them.
-8. Save outputs where they can be reviewed and iterated on.
-9. If needed, critique the result and rewrite the prompt before running the
-    helper again.
-
-Default helper-script assumptions:
-
-- model defaults to Imagen 4 Ultra
-- output goes to a local state directory unless explicitly overridden
-- the script supports both Imagen and Nano Banana model families
-- Imagen runs through the Imagen text-to-image API
-- Nano Banana runs through the Gemini conversational image API
-- the agent, not the script, owns iteration and refinement
-
-## Review and iterate
+### 6. Review and iterate
 
 After generation, check the result against the original brief:
 
