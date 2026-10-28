@@ -2,7 +2,7 @@
 
 This repo manages shared AI agent instructions and skills distributed globally
 to multiple AI coding agents (Claude Code, Kimi Code, OpenCode, Windsurf,
-Continue.dev, Cline, Cursor, GitHub Copilot CLI).
+Continue.dev, Cline, Cursor, GitHub Copilot CLI, Codex).
 
 ## Repository Structure
 
@@ -14,7 +14,7 @@ agent-commons/
 ├── README.md
 └── shared/
     ├── AGENTS.md                ← generic instructions distributed to all agents
-    └── skills/                  ← Claude Code + Kimi Code + Copilot CLI skills
+    └── skills/                  ← shared SKILL.md bundles for skill-aware agents
         └── <skill-name>/
             └── SKILL.md
 ```
@@ -37,9 +37,12 @@ The shared authoring rubric and standard `SKILL.md` shape live in
 ## Updating Shared Instructions
 
 Edit `shared/AGENTS.md`. Changes are reflected immediately for symlinked agents
-(Claude Code, OpenCode, Windsurf, Continue.dev, Cline, GitHub Copilot CLI).
+(Claude Code, OpenCode, Windsurf, Continue.dev, Cline, GitHub Copilot CLI,
+Codex).
 
 For Cursor (file copy, no symlink support), re-run `./setup.sh` after changes.
+For Codex, `~/.codex/AGENTS.override.md` takes precedence over the linked
+`~/.codex/AGENTS.md` if an override exists.
 
 ## setup.sh
 
@@ -47,4 +50,5 @@ Interactive, idempotent installer. Safe to run multiple times:
 - Interactive mode uses a checkbox-style terminal UI for agent selection
 - Detects existing correct symlinks and skips them without prompting
 - Prompts before overwriting any existing file or wrong symlink
+- Links Codex `~/.agents/skills` to the shared skills directory
 - `./setup.sh --yes` — non-interactive: configure all agents, skip conflicts

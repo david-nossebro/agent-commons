@@ -19,7 +19,7 @@ RED='\033[0;31m'
 # ── State ─────────────────────────────────────────────────────────────────────
 YES=0
 SUMMARY=()
-MENU_IDS=(1 2 3 4 5 6 7 8)
+MENU_IDS=(1 2 3 4 5 6 7 8 9)
 MENU_LABELS=(
   "Claude Code"
   "Kimi Code"
@@ -29,6 +29,7 @@ MENU_LABELS=(
   "Cline"
   "Cursor"
   "GitHub Copilot CLI"
+  "Codex"
 )
 MENU_DETAILS=(
   "symlink shared/skills → ~/.claude/skills"
@@ -39,8 +40,9 @@ MENU_DETAILS=(
   "symlink AGENTS.md → ~/Documents/Cline/Rules/"
   "copy AGENTS.md → ~/.cursor/rules/ (no symlink support)"
   "symlink AGENTS.md + shared/skills → ~/.copilot/"
+  "symlink AGENTS.md → ~/.codex/AGENTS.md + shared/skills → ~/.agents/skills"
 )
-MENU_SELECTED=(0 0 0 0 0 0 0 0)
+MENU_SELECTED=(0 0 0 0 0 0 0 0 0)
 TUI_ACTIVE=0
 TUI_LINES=0
 
@@ -236,7 +238,7 @@ render_checkbox_menu() {
 
   echo -e "  ${BOLD}Select agents to configure:${RST}"
   echo ""
-  echo -e "  ${DIM}Use ↑/↓ to move, Space to toggle, 1-8 shortcuts, Enter to confirm, a to toggle all, q to quit.${RST}"
+  echo -e "  ${DIM}Use ↑/↓ to move, Space to toggle, 1-9 shortcuts, Enter to confirm, a to toggle all, q to quit.${RST}"
   echo ""
 
   for ((i = 0; i < ${#MENU_IDS[@]}; i++)); do
@@ -311,7 +313,7 @@ select_agents_with_tui() {
       a|A)
         toggle_all_menu_selection
         ;;
-      [1-8])
+      [1-9])
         toggle_menu_item $((key - 1))
         ;;
       ""|$'\n'|$'\r')
@@ -435,8 +437,11 @@ setup_opencode() {
   section "OpenCode"
   mkdir -p "$HOME/.config/opencode"
   spin "Linking AGENTS.md"
-  link_or_ask "$SHARED_AGENTS" "$HOME/.config/opencode/AGENTS.md" "AGENTS.md"
-  SUMMARY+=("  ${GREEN}✓${RST}  OpenCode         — AGENTS.md linked")
+  local instructions_status="AGENTS.md skipped"
+  if link_or_ask "$SHARED_AGENTS" "$HOME/.config/opencode/AGENTS.md" "AGENTS.md"; then
+    instructions_status="AGENTS.md linked"
+  fi
+  SUMMARY+=("  ${GREEN}✓${RST}  OpenCode         — $instructions_status")
 }
 
 setup_windsurf() {
@@ -449,16 +454,22 @@ setup_windsurf() {
   local dir="$HOME/.codeium/windsurf/memories"
   mkdir -p "$dir"
   spin "Linking global_rules.md"
-  link_or_ask "$SHARED_AGENTS" "$dir/global_rules.md" "global_rules.md"
-  SUMMARY+=("  ${GREEN}✓${RST}  Windsurf         — global_rules.md linked")
+  local instructions_status="global_rules.md skipped"
+  if link_or_ask "$SHARED_AGENTS" "$dir/global_rules.md" "global_rules.md"; then
+    instructions_status="global_rules.md linked"
+  fi
+  SUMMARY+=("  ${GREEN}✓${RST}  Windsurf         — $instructions_status")
 }
 
 setup_continue() {
   section "Continue.dev"
   mkdir -p "$HOME/.continue/rules"
   spin "Linking agent-commons.md"
-  link_or_ask "$SHARED_AGENTS" "$HOME/.continue/rules/agent-commons.md" "agent-commons.md"
-  SUMMARY+=("  ${GREEN}✓${RST}  Continue.dev     — agent-commons.md linked")
+  local instructions_status="agent-commons.md skipped"
+  if link_or_ask "$SHARED_AGENTS" "$HOME/.continue/rules/agent-commons.md" "agent-commons.md"; then
+    instructions_status="agent-commons.md linked"
+  fi
+  SUMMARY+=("  ${GREEN}✓${RST}  Continue.dev     — $instructions_status")
 }
 
 setup_cline() {
@@ -466,8 +477,11 @@ setup_cline() {
   local rules_dir="$HOME/Documents/Cline/Rules"
   mkdir -p "$rules_dir"
   spin "Linking agent-commons.md"
-  link_or_ask "$SHARED_AGENTS" "$rules_dir/agent-commons.md" "agent-commons.md"
-  SUMMARY+=("  ${GREEN}✓${RST}  Cline            — agent-commons.md linked")
+  local instructions_status="agent-commons.md skipped"
+  if link_or_ask "$SHARED_AGENTS" "$rules_dir/agent-commons.md" "agent-commons.md"; then
+    instructions_status="agent-commons.md linked"
+  fi
+  SUMMARY+=("  ${GREEN}✓${RST}  Cline            — $instructions_status")
 }
 
 setup_cursor() {
@@ -475,8 +489,11 @@ setup_cursor() {
   echo -e "  ${DIM}ℹ${RST}   Cursor doesn't support symlinks — copying instead"
   mkdir -p "$HOME/.cursor/rules"
   spin "Copying agent-commons.mdc"
-  copy_or_ask "$SHARED_AGENTS" "$HOME/.cursor/rules/agent-commons.mdc" "agent-commons.mdc"
-  SUMMARY+=("  ${GREEN}✓${RST}  Cursor           — agent-commons.mdc copied")
+  local instructions_status="agent-commons.mdc skipped"
+  if copy_or_ask "$SHARED_AGENTS" "$HOME/.cursor/rules/agent-commons.mdc" "agent-commons.mdc"; then
+    instructions_status="agent-commons.mdc copied"
+  fi
+  SUMMARY+=("  ${GREEN}✓${RST}  Cursor           — $instructions_status")
   SUMMARY+=("      ${DIM}Re-run setup.sh after updating shared/AGENTS.md${RST}")
 }
 
@@ -497,6 +514,32 @@ setup_copilot_cli() {
   SUMMARY+=("  ${GREEN}✓${RST}  GitHub Copilot   — $instructions_status, $skills_status")
 }
 
+setup_codex() {
+  section "Codex"
+  local codex_dir="${CODEX_HOME:-$HOME/.codex}"
+  local agents_dir="$HOME/.agents"
+
+  mkdir -p "$codex_dir" "$agents_dir"
+
+  if [ -e "$codex_dir/AGENTS.override.md" ]; then
+    echo -e "  ${YELLOW}⚠${RST}   AGENTS.override.md exists — Codex will prefer it over AGENTS.md"
+  fi
+
+  spin "Linking AGENTS.md"
+  local instructions_status="AGENTS.md skipped"
+  if link_or_ask "$SHARED_AGENTS" "$codex_dir/AGENTS.md" "AGENTS.md"; then
+    instructions_status="AGENTS.md linked"
+  fi
+
+  spin "Linking skills directory"
+  local skills_status="skills directory skipped"
+  if link_or_ask "$SHARED_SKILLS" "$agents_dir/skills" "skills"; then
+    skills_status="skills directory linked"
+  fi
+
+  SUMMARY+=("  ${GREEN}✓${RST}  Codex           — $instructions_status, $skills_status")
+}
+
 run_agent() {
   case "$1" in
     1) setup_claude_code ;;
@@ -507,6 +550,7 @@ run_agent() {
     6) setup_cline ;;
     7) setup_cursor ;;
     8) setup_copilot_cli ;;
+    9) setup_codex ;;
   esac
 }
 
@@ -525,7 +569,7 @@ echo ""
 
 if [ "$YES" = "1" ]; then
   echo -e "  ${DIM}Non-interactive mode (--yes) — configuring all agents${RST}"
-  for n in 1 2 3 4 5 6 7 8; do run_agent "$n"; done
+  for n in 1 2 3 4 5 6 7 8 9; do run_agent "$n"; done
 else
   if supports_checkbox_tui; then
     if ! select_agents_with_tui; then

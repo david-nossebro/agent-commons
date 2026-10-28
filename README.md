@@ -1,8 +1,8 @@
 # agent-commons
 
 Shared AI agent instructions and skills for Claude Code, Kimi Code, OpenCode,
-Windsurf, Continue.dev, Cline, Cursor, and GitHub Copilot CLI — configured
-globally on this machine via symlinks from a single source of truth.
+Windsurf, Continue.dev, Cline, Cursor, GitHub Copilot CLI, and Codex —
+configured globally on this machine via symlinks from a single source of truth.
 
 ## Quick Start
 
@@ -24,11 +24,12 @@ cd ~/dev/agent-commons
 | Cline | Instructions | `~/Documents/Cline/Rules/agent-commons.md` |
 | Cursor | Instructions (copy) | `~/.cursor/rules/agent-commons.mdc` |
 | GitHub Copilot CLI | Instructions + `shared/skills/` directory | `~/.copilot/copilot-instructions.md`, `~/.copilot/skills` |
+| Codex | Instructions + `shared/skills/` directory | `~/.codex/AGENTS.md`, `~/.agents/skills` |
 
-`shared/skills/` is symlinked directly into Claude Code, Kimi Code, and GitHub
-Copilot CLI, so any added or updated skill appears immediately for all three
-tools. The other agents receive `shared/AGENTS.md` as a flat markdown file via
-symlink (or copy for Cursor).
+`shared/skills/` is symlinked directly into Claude Code, Kimi Code, GitHub
+Copilot CLI, and Codex, so any added or updated skill appears immediately for
+all four tools. The other agents receive `shared/AGENTS.md` as a flat markdown
+file via symlink (or copy for Cursor).
 
 ## Setup Script
 
@@ -57,15 +58,17 @@ The authoring rubric, split-vs-merge rules, and standard `SKILL.md` template
 live in
 `shared/skills/create-common-skill/references/skill-authoring-guide.md`.
 
-If Claude Code, Kimi Code, or GitHub Copilot CLI is already configured, the new
-skill appears automatically because their `skills` directories point at
+If Claude Code, Kimi Code, GitHub Copilot CLI, or Codex is already configured,
+the new skill appears automatically because their `skills` directories point at
 `shared/skills/`. Re-run `./setup.sh` only if you need to repair or recreate
 those symlinks.
 
 ## Updating Instructions
 
 Edit `shared/AGENTS.md`. Changes apply immediately for all symlinked agents.
-For Cursor, re-run `./setup.sh` to refresh the copied file.
+For Cursor, re-run `./setup.sh` to refresh the copied file. If
+`~/.codex/AGENTS.override.md` exists, Codex will prefer that override over the
+linked `~/.codex/AGENTS.md`.
 
 ## Using in Claude Code Globally
 
